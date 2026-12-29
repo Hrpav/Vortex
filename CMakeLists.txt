@@ -20,7 +20,9 @@ else()
 endif()
 
 # Engine library: everything except the entry point, so tests can link to it.
-add_library(vortex_core src/core/engine_info.cpp)
+add_library(vortex_core
+    src/core/engine_info.cpp
+    src/core/types.cpp)
 target_include_directories(vortex_core PUBLIC include)
 target_compile_definitions(vortex_core PRIVATE VORTEX_VERSION="${PROJECT_VERSION}")
 target_link_libraries(vortex_core PRIVATE vortex_warnings)
