@@ -1,6 +1,7 @@
 #pragma once
 
 #include "chess/board/bitboard.hpp"
+#include "chess/board/board.hpp"
 #include "chess/core/types.hpp"
 
 namespace chess {
@@ -16,5 +17,11 @@ namespace chess {
 [[nodiscard]] Bitboard bishop_attacks(Square square, Bitboard occupied) noexcept;
 [[nodiscard]] Bitboard rook_attacks(Square square, Bitboard occupied) noexcept;
 [[nodiscard]] Bitboard queen_attacks(Square square, Bitboard occupied) noexcept;
+
+// True if any piece of color `attacker` attacks the square.
+[[nodiscard]] bool is_square_attacked(const Board& board, Square square, Color attacker) noexcept;
+
+// True if the king of this color is attacked. The board must hold exactly one such king.
+[[nodiscard]] bool is_in_check(const Board& board, Color color) noexcept;
 
 }  // namespace chess
