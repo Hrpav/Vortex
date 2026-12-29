@@ -1,4 +1,4 @@
-foreach(name IN ITEMS engine_info types)
+foreach(name IN ITEMS engine_info types fen)
     add_executable(test_${name} test_${name}.cpp)
     target_link_libraries(test_${name} PRIVATE vortex_core vortex_warnings)
     add_test(NAME ${name} COMMAND test_${name})
