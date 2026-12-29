@@ -8,7 +8,7 @@ namespace {
 
 // Indexed by PieceType; Black letters follow the White ones.
 constexpr std::string_view piece_letters = "PNBRQKpnbrqk";
-constexpr std::size_t piece_type_count = 6;
+constexpr auto type_count = static_cast<std::size_t>(piece_type_count);
 
 }  // namespace
 
@@ -24,7 +24,7 @@ std::optional<Square> parse_square(std::string_view name) noexcept {
 }
 
 char piece_to_char(Piece piece) noexcept {
-    const auto offset = piece.color == Color::White ? std::size_t{0} : piece_type_count;
+    const auto offset = piece.color == Color::White ? std::size_t{0} : type_count;
     return piece_letters[offset + static_cast<std::size_t>(piece.type)];
 }
 
@@ -33,8 +33,8 @@ std::optional<Piece> piece_from_char(char letter) noexcept {
     if (index == std::string_view::npos) {
         return std::nullopt;
     }
-    const auto color = index < piece_type_count ? Color::White : Color::Black;
-    return Piece{color, static_cast<PieceType>(index % piece_type_count)};
+    const auto color = index < type_count ? Color::White : Color::Black;
+    return Piece{color, static_cast<PieceType>(index % type_count)};
 }
 
 }  // namespace chess

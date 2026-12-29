@@ -15,6 +15,7 @@ Vortex aims to grow into a strong, well-engineered UCI chess engine, inspired by
 - Piece, color and square types, and material values
 - FEN parsing with validation, and FEN serialization
 - Terminal board diagram of the starting position or any FEN
+- Bitboard board representation and attack masks for every piece
 - CTest unit and smoke tests
 
 ## Requirements
@@ -108,8 +109,8 @@ Vortex/
 
 - [x] Phase 1: Project foundation
 - [x] Phase 2: Chess fundamentals and FEN
-- [ ] Phase 3: Bitboards (next)
-- [ ] Phase 4: Move generation
+- [x] Phase 3: Bitboards
+- [ ] Phase 4: Move generation (next)
 - [ ] Phase 5: Perft testing
 - [ ] Phase 6: Evaluation
 - [ ] Phase 7: Search

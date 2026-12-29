@@ -21,6 +21,8 @@ endif()
 
 # Engine library: everything except the entry point, so tests can link to it.
 add_library(vortex_core
+    src/board/attacks.cpp
+    src/board/board.cpp
     src/board/board_printer.cpp
     src/core/engine_info.cpp
     src/core/fen.cpp
