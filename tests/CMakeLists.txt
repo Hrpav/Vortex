@@ -10,3 +10,6 @@ set_tests_properties(startup PROPERTIES PASS_REGULAR_EXPRESSION "Vortex ${PROJEC
 
 add_test(NAME invalid_fen COMMAND vortex "not a fen")
 set_tests_properties(invalid_fen PROPERTIES WILL_FAIL TRUE)
+
+add_test(NAME checkmate_status COMMAND vortex "R5k1/5ppp/8/8/8/8/8/4K3 b - - 0 1")
+set_tests_properties(checkmate_status PROPERTIES PASS_REGULAR_EXPRESSION "Checkmate")
