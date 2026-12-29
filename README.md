@@ -6,7 +6,7 @@ A chess engine written from scratch in C++20, built to be correct first and stro
 
 Vortex aims to grow into a strong, well-engineered UCI chess engine, inspired by projects such as
 [Stockfish](https://github.com/official-stockfish/Stockfish). It is at an early stage:
-**it cannot play chess yet.**
+**it generates legal moves but cannot choose one yet.**
 
 ## Features
 
@@ -16,6 +16,9 @@ Vortex aims to grow into a strong, well-engineered UCI chess engine, inspired by
 - FEN parsing with validation, and FEN serialization
 - Terminal board diagram of the starting position or any FEN
 - Bitboard board representation and attack masks for every piece
+- Legal move generation, including castling, en passant and promotion
+- Applying and undoing moves
+- Check, checkmate and stalemate detection
 - CTest unit and smoke tests
 
 ## Requirements
@@ -67,7 +70,7 @@ Windows with the Visual Studio generator:
 .\build\release\Release\vortex.exe
 ```
 
-The engine prints its name, version and the starting position, then exits. Pass a FEN in quotes to
+The engine prints its name, version, the starting position and its legal moves, then exits. Pass a FEN in quotes to
 show another position:
 
 ```bash
@@ -84,7 +87,7 @@ Not implemented yet, so Vortex cannot be loaded into a chess GUI. UCI support is
 ctest --preset release
 ```
 
-Perft tests will arrive with move generation.
+Perft tests with published reference counts arrive in Phase 5.
 
 ## Architecture
 
@@ -110,8 +113,8 @@ Vortex/
 - [x] Phase 1: Project foundation
 - [x] Phase 2: Chess fundamentals and FEN
 - [x] Phase 3: Bitboards
-- [ ] Phase 4: Move generation (next)
-- [ ] Phase 5: Perft testing
+- [x] Phase 4: Move generation
+- [ ] Phase 5: Perft testing (next)
 - [ ] Phase 6: Evaluation
 - [ ] Phase 7: Search
 - [ ] Phase 8: UCI protocol
