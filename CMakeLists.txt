@@ -26,7 +26,10 @@ add_library(vortex_core
     src/board/board_printer.cpp
     src/core/engine_info.cpp
     src/core/fen.cpp
-    src/core/types.cpp)
+    src/core/types.cpp
+    src/movegen/make_move.cpp
+    src/movegen/move.cpp
+    src/movegen/movegen.cpp)
 target_include_directories(vortex_core PUBLIC include)
 target_compile_definitions(vortex_core PRIVATE VORTEX_VERSION="${PROJECT_VERSION}")
 target_link_libraries(vortex_core PRIVATE vortex_warnings)

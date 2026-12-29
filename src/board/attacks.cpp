@@ -88,4 +88,22 @@ Bitboard queen_attacks(Square square, Bitboard occupied) noexcept {
     return bishop_attacks(square, occupied) | rook_attacks(square, occupied);
 }
 
+bool is_square_attacked(const Board& board, Square square, Color attacker) noexcept {
+    const auto pieces = [&](PieceType type) { return board.pieces(attacker, type); };
+    const Bitboard queens = pieces(PieceType::Queen);
+    const Bitboard occupied = board.occupancy();
+
+    // A pawn attacks this square if a pawn of the other color standing here would attack it.
+    return (pawn_attacks(opposite(attacker), square) & pieces(PieceType::Pawn)) != 0 ||
+           (knight_attacks(square) & pieces(PieceType::Knight)) != 0 ||
+           (king_attacks(square) & pieces(PieceType::King)) != 0 ||
+           (bishop_attacks(square, occupied) & (pieces(PieceType::Bishop) | queens)) != 0 ||
+           (rook_attacks(square, occupied) & (pieces(PieceType::Rook) | queens)) != 0;
+}
+
+bool is_in_check(const Board& board, Color color) noexcept {
+    const Square king = lsb(board.pieces(color, PieceType::King));
+    return is_square_attacked(board, king, opposite(color));
+}
+
 }  // namespace chess

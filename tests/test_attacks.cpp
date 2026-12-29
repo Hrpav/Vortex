@@ -3,6 +3,7 @@
 
 #include "check.hpp"
 #include "chess/board/attacks.hpp"
+#include "chess/core/fen.hpp"
 
 namespace {
 
@@ -52,6 +53,16 @@ int main() {
             check_square(from, random() & random());
         }
     }
+
+    const auto board = starting_position().board;
+    CHECK(is_square_attacked(board, *parse_square("f3"), Color::White));
+    CHECK(!is_square_attacked(board, *parse_square("e4"), Color::White));
+    CHECK(is_square_attacked(board, *parse_square("f6"), Color::Black));
+    CHECK(!is_in_check(board, Color::White));
+    const auto checked = parse_fen("4k3/8/8/8/1b6/8/8/4K3 w - - 0 1").position;
+    CHECK(checked.has_value());
+    CHECK(is_in_check(checked->board, Color::White));
+    CHECK(!is_in_check(checked->board, Color::Black));
 
     CHECK(pop_count(queen_attacks(27, empty_bitboard)) == 27);  // d4
     CHECK(pop_count(knight_attacks(0)) == 2);                   // a1

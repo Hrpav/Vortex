@@ -59,6 +59,12 @@ int main() {
              "4k3/8/8/8/8/8/8/4K3 w - - 0 0",            // move number zero
              "4k3/8/8/8/8/8/8/4K3 w - - 0 1x",           // trailing text
              "4k3/8/8/8/8/8/8/4K3 w - - 99999999999 1",  // overflow
+             "4k3/8/8/8/8/8/8/4K3 w - - 0 100001",       // counter too large
+             "4k3/8/8/8/1b6/8/8/4K3 b - - 0 1",          // side that moved is in check
+             "8/8/8/3kK3/8/8/8/8 w - - 0 1",             // kings touching
+             "4k3/8/8/8/8/P7/PPPPPPPP/4K3 w - - 0 1",    // nine pawns
+             "4k3/8/8/8/8/8/PPPPPPPP/QQ2K3 w - - 0 1",   // extra queen with all pawns
+             "QQQQQQQQ/QQ6/8/8/8/8/k7/7K w - - 0 1",     // ten queens
          }) {
         const auto result = parse_fen(fen);
         CHECK(!result.position.has_value());
