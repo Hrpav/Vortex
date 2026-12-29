@@ -1,10 +1,9 @@
 #pragma once
 
-#include <array>
-#include <cstddef>
 #include <cstdint>
 #include <optional>
 
+#include "chess/board/board.hpp"
 #include "chess/core/types.hpp"
 
 namespace chess {
@@ -19,7 +18,7 @@ enum CastlingRight : std::uint8_t {
 
 // Everything a FEN string describes. A default Position is an empty board, White to move.
 struct Position {
-    std::array<std::optional<Piece>, square_count> board{};
+    Board board{};
     Color side_to_move = Color::White;
     std::uint8_t castling_rights = 0;
     std::optional<Square> en_passant;
@@ -28,7 +27,7 @@ struct Position {
 
     // The square must be on the board.
     [[nodiscard]] std::optional<Piece> piece_at(Square square) const noexcept {
-        return board[static_cast<std::size_t>(square)];
+        return board.piece_at(square);
     }
 
     friend bool operator==(const Position&, const Position&) = default;

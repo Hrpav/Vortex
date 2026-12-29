@@ -22,6 +22,8 @@ struct Piece {
 // Files and ranks are numbered 0-7.
 using Square = int;
 
+inline constexpr int color_count = 2;
+inline constexpr int piece_type_count = 6;
 inline constexpr int file_count = 8;
 inline constexpr int rank_count = 8;
 inline constexpr int square_count = file_count * rank_count;

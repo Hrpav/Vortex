@@ -43,7 +43,7 @@ std::string parse_placement(std::string_view text, Position& position) {
             if (piece->type == PieceType::Pawn && (rank == 0 || rank == rank_count - 1)) {
                 return "pawn on the first or last rank";
             }
-            position.board[static_cast<std::size_t>(make_square(file, rank))] = piece;
+            position.board.put(make_square(file, rank), *piece);
             ++file;
             previous_was_digit = false;
         }
@@ -56,14 +56,9 @@ std::string parse_placement(std::string_view text, Position& position) {
 }
 
 std::string check_kings(const Position& position) {
-    int white = 0;
-    int black = 0;
-    for (const auto& piece : position.board) {
-        if (piece && piece->type == PieceType::King) {
-            ++(piece->color == Color::White ? white : black);
-        }
-    }
-    return white == 1 && black == 1 ? "" : "each side needs exactly one king";
+    const bool one_each = pop_count(position.board.pieces(Color::White, PieceType::King)) == 1 &&
+                          pop_count(position.board.pieces(Color::Black, PieceType::King)) == 1;
+    return one_each ? "" : "each side needs exactly one king";
 }
 
 std::string parse_castling(std::string_view text, Position& position) {
