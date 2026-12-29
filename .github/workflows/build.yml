@@ -1,0 +1,29 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: Linux GCC, os: ubuntu-latest, cxx: g++ }
+          - { name: Linux Clang, os: ubuntu-latest, cxx: clang++ }
+          - { name: macOS Clang, os: macos-latest, cxx: clang++ }
+          - { name: Windows MSVC, os: windows-latest, cxx: "" }
+    env:
+      CXX: ${{ matrix.cxx }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: cmake --preset release -DVORTEX_WARNINGS_AS_ERRORS=ON
+      - run: cmake --build --preset release --parallel
+      - run: ctest --preset release
