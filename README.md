@@ -12,8 +12,10 @@ Vortex aims to grow into a strong, well-engineered UCI chess engine, inspired by
 
 - CMake build with debug and release presets
 - Separate engine library and executable
-- Startup message with the engine version
-- CTest smoke tests
+- Piece, color and square types, and material values
+- FEN parsing with validation, and FEN serialization
+- Terminal board diagram of the starting position or any FEN
+- CTest unit and smoke tests
 
 ## Requirements
 
@@ -64,7 +66,12 @@ Windows with the Visual Studio generator:
 .\build\release\Release\vortex.exe
 ```
 
-The engine prints its name and version, then exits.
+The engine prints its name, version and the starting position, then exits. Pass a FEN in quotes to
+show another position:
+
+```bash
+./build/release/vortex "4k3/8/8/8/8/8/8/4K3 w - - 0 1"
+```
 
 ## UCI Compatibility
 
@@ -100,8 +107,8 @@ Vortex/
 ## Development Roadmap
 
 - [x] Phase 1: Project foundation
-- [ ] Phase 2: Chess fundamentals and FEN (next)
-- [ ] Phase 3: Bitboards
+- [x] Phase 2: Chess fundamentals and FEN
+- [ ] Phase 3: Bitboards (next)
 - [ ] Phase 4: Move generation
 - [ ] Phase 5: Perft testing
 - [ ] Phase 6: Evaluation
