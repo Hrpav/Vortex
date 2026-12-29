@@ -1,4 +1,4 @@
-foreach(name IN ITEMS engine_info types fen)
+foreach(name IN ITEMS engine_info types fen board_printer)
     add_executable(test_${name} test_${name}.cpp)
     target_link_libraries(test_${name} PRIVATE vortex_core vortex_warnings)
     add_test(NAME ${name} COMMAND test_${name})
@@ -7,3 +7,6 @@ endforeach()
 # Checks that the real executable starts and prints its banner.
 add_test(NAME startup COMMAND vortex)
 set_tests_properties(startup PROPERTIES PASS_REGULAR_EXPRESSION "Vortex ${PROJECT_VERSION}")
+
+add_test(NAME invalid_fen COMMAND vortex "not a fen")
+set_tests_properties(invalid_fen PROPERTIES WILL_FAIL TRUE)
