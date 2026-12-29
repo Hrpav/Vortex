@@ -1,5 +1,6 @@
 #include "chess/core/fen.hpp"
 
+#include <algorithm>
 #include <array>
 #include <charconv>
 #include <cstddef>
@@ -8,6 +9,7 @@
 #include <utility>
 #include <vector>
 
+#include "chess/board/attacks.hpp"
 #include "chess/core/constants.hpp"
 
 namespace chess {
@@ -59,6 +61,22 @@ std::string check_kings(const Position& position) {
     const bool one_each = pop_count(position.board.pieces(Color::White, PieceType::King)) == 1 &&
                           pop_count(position.board.pieces(Color::Black, PieceType::King)) == 1;
     return one_each ? "" : "each side needs exactly one king";
+}
+
+// Every piece beyond the starting set must have come from a promoted pawn.
+std::string check_material(const Position& position) {
+    for (const auto color : {Color::White, Color::Black}) {
+        const auto count = [&](PieceType type) {
+            return pop_count(position.board.pieces(color, type));
+        };
+        const int promoted =
+            std::max(0, count(PieceType::Knight) - 2) + std::max(0, count(PieceType::Bishop) - 2) +
+            std::max(0, count(PieceType::Rook) - 2) + std::max(0, count(PieceType::Queen) - 1);
+        if (count(PieceType::Pawn) + promoted > file_count) {
+            return "impossible number of pieces";
+        }
+    }
+    return {};
 }
 
 std::string parse_castling(std::string_view text, Position& position) {
@@ -117,10 +135,13 @@ std::string parse_en_passant(std::string_view text, Position& position) {
     return {};
 }
 
+// Far beyond any real game, and low enough that adding moves can never overflow.
+constexpr int max_counter = 100'000;
+
 bool parse_counter(std::string_view text, int minimum, int& value) {
     const auto* end = text.data() + text.size();
     const auto [last, error] = std::from_chars(text.data(), end, value);
-    return error == std::errc{} && last == end && value >= minimum;
+    return error == std::errc{} && last == end && value >= minimum && value <= max_counter;
 }
 
 }  // namespace
@@ -140,6 +161,9 @@ FenResult parse_fen(std::string_view fen) {
     if (error.empty()) {
         error = check_kings(position);
     }
+    if (error.empty()) {
+        error = check_material(position);
+    }
     if (error.empty() && fields[1] != "w" && fields[1] != "b") {
         error = "side to move must be w or b";
     }
@@ -154,6 +178,10 @@ FenResult parse_fen(std::string_view fen) {
         (!parse_counter(fields[4], 0, position.halfmove_clock) ||
          !parse_counter(fields[5], 1, position.fullmove_number))) {
         error = "invalid move counter";
+    }
+
+    if (error.empty() && is_in_check(position.board, opposite(position.side_to_move))) {
+        error = "the side that just moved is in check";
     }
 
     if (!error.empty()) {
